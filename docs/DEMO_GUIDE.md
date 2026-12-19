@@ -22,12 +22,12 @@ npx prisma migrate deploy --schema=server/prisma/schema.prisma
    - `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`
 
 ### C. Frontend — Vercel (Free Tier)
-1. Import the same GitHub repository in Vercel.
-2. Set **Root Directory** to `client`.
-3. Set **Build Command** to `npm run build -w @devconnect/shared && npm run build -w @devconnect/client` (or build from root with `Output Directory: client/dist`).
-4. Add environment variable:
-   - `VITE_API_URL=https://<your-railway-domain>`
-5. `client/vercel.json` handles SPA client-side routing rewrites automatically.
+1. Import the same GitHub repository at **https://vercel.com/new**.
+2. Keep **Root Directory** as `./` (the repo root — the root `vercel.json` automatically installs workspace dependencies, builds `@devconnect/shared` + `@devconnect/client`, and outputs `client/dist`).
+3. Add environment variable in Vercel Project Settings:
+   - `VITE_API_URL=https://<your-backend-domain>` (for example your Railway or Render backend URL, no trailing `/`)
+4. Click **Deploy** — `vercel.json` handles SPA routing rewrites automatically.
+5. Copy your live `https://<your-app>.vercel.app` URL and set it as `CLIENT_URL` on your backend host (and update your GitHub OAuth app Homepage URL / Callback URL if using GitHub login in production).
 
 ---
 
