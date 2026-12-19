@@ -1,0 +1,29 @@
+{
+  "name": "devconnect-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DevConnect — Developer Networking & Portfolio Platform (Monorepo)",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n \"SERVER,CLIENT\" -c \"cyan,magenta\" \"npm run dev -w @devconnect/server\" \"npm run dev -w @devconnect/client\"",
+    "dev:server": "npm run dev -w @devconnect/server",
+    "dev:client": "npm run dev -w @devconnect/client",
+    "build": "npm run build -w @devconnect/shared && npm run build -w @devconnect/server && npm run build -w @devconnect/client",
+    "typecheck": "npm run typecheck -w @devconnect/shared && npm run typecheck -w @devconnect/server && npm run typecheck -w @devconnect/client",
+    "test": "npm run test -w @devconnect/server && npm run test -w @devconnect/client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.22",
+    "@neon/env": "^2.1.25"
+  }
+}

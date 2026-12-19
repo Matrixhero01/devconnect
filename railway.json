@@ -1,0 +1,12 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "NIXPACKS",
+    "buildCommand": "npm ci && npm run build -w @devconnect/shared && npm run db:generate -w @devconnect/server && npm run build -w @devconnect/server"
+  },
+  "deploy": {
+    "startCommand": "npm run start -w @devconnect/server",
+    "healthcheckPath": "/api/health",
+    "restartPolicyType": "ON_FAILURE"
+  }
+}
