@@ -20,7 +20,7 @@ import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/AuthContext';
-import { fetchHealthStatus, getGitHubOAuthUrl } from '@/lib/api';
+import { fetchHealthStatus, getGitHubOAuthUrl, isBackendConfigured } from '@/lib/api';
 
 const sampleSkills = [
   { name: 'TypeScript', endorsements: 18 },
@@ -147,7 +147,9 @@ export function LandingPage() {
                         <ArrowRight className="h-4 w-4" />
                       </Button>
                     </Link>
-                    <a href={getGitHubOAuthUrl()}>
+                    <a
+                      href={isBackendConfigured() ? getGitHubOAuthUrl() : '/login'}
+                    >
                       <Button variant="secondary" size="lg">
                         <Github className="h-4 w-4" />
                         Continue with GitHub

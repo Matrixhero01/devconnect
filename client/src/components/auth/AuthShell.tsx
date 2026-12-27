@@ -1,7 +1,7 @@
-import { Code2, Github } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { AlertCircle, Code2, Github } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { getGitHubOAuthUrl } from '@/lib/api';
+import { getGitHubOAuthUrl, isBackendConfigured } from '@/lib/api';
 
 interface AuthShellProps {
   title: string;
@@ -20,6 +20,15 @@ export function AuthShell({
   footerLinkTo,
   children,
 }: AuthShellProps) {
+  const [configError, setConfigError] = useState(false);
+
+  const handleGitHubClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!isBackendConfigured()) {
+      e.preventDefault();
+      setConfigError(true);
+    }
+  };
+
   return (
     <div className="bg-grid-pattern relative flex min-h-[calc(100vh-8rem)] flex-col items-center px-4 py-8 sm:py-12">
       <div
@@ -46,11 +55,23 @@ export function AuthShell({
 
           <a
             href={getGitHubOAuthUrl()}
+            onClick={handleGitHubClick}
             className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-white text-sm font-medium text-zinc-800 transition hover:bg-zinc-50 dark:border-white/10 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:bg-zinc-800/80"
           >
             <Github className="h-4 w-4" />
             Continue with GitHub
           </a>
+
+          {configError && (
+            <div className="mt-3 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-700 dark:text-amber-300">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+              <span>
+                Backend API URL (<code>VITE_API_URL</code>) is not set in Vercel yet. Deploy the
+                server on Render/Railway, add <code>VITE_API_URL</code> in Vercel Environment
+                Variables, and redeploy.
+              </span>
+            </div>
+          )}
 
           <div className="my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-zinc-200 dark:bg-white/10" />

@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Loader2 } from 'lucide-react';
 import { Suspense, lazy } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom';
 import { GuestRoute } from '@/components/auth/GuestRoute';
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute';
 import { Navbar } from '@/components/layout/Navbar';
@@ -134,6 +134,27 @@ export default function App() {
                     }
                   />
                   <Route path="/u/:username" element={<ProfilePage />} />
+                  <Route
+                    path="*"
+                    element={
+                      <div className="mx-auto max-w-md px-4 py-20 text-center">
+                        <div className="glass-card p-8">
+                          <h1 className="text-xl font-bold text-zinc-900 dark:text-white">
+                            Page not found
+                          </h1>
+                          <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+                            This route doesn&apos;t exist on the frontend.
+                          </p>
+                          <Link
+                            to="/"
+                            className="mt-4 inline-flex rounded-xl bg-indigo-600 px-4 py-2 text-xs font-medium text-white hover:bg-indigo-500"
+                          >
+                            Back to Home
+                          </Link>
+                        </div>
+                      </div>
+                    }
+                  />
                 </Routes>
               </Suspense>
             </main>

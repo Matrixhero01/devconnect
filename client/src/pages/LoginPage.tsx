@@ -11,6 +11,8 @@ import { loginUser } from '@/lib/api';
 const OAUTH_ERRORS: Record<string, string> = {
   invalid_oauth_state: 'GitHub sign-in session expired. Please try again.',
   github_not_configured: 'GitHub OAuth keys are not configured on the server yet.',
+  github_token_failed: 'GitHub rejected the login code. Check GITHUB_CLIENT_SECRET and callback URL.',
+  github_profile_failed: 'Could not fetch your GitHub profile. Please try again.',
   github_email_unavailable: 'Could not read a verified email from your GitHub account.',
   github_oauth_failed: 'GitHub sign-in failed. Please try again.',
 };
